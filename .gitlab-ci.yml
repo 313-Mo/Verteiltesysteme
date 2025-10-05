@@ -1,4 +1,4 @@
-image: maven:latest
+image: maven:3.9.9-eclipse-temurin-21
 #inspired by https://gitlab.com/gitlab-examples/maven/simple-maven-example
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
