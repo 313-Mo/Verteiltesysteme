@@ -533,8 +533,4 @@ public abstract class List<A> {
         return list.isEmpty() ? 1
                 : list.head() * prod(list.tail());
     }
-
-
-
-
 }
