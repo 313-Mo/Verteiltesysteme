@@ -9,7 +9,7 @@ public interface Actor<T> {
     Result<Actor<T>> self();
     ActorContext<T> getContext();
     default void tell(T message) {
-        tell(message, self());
+        tell(message, noSender());
     }
     void tell(T message, Result<Actor<T>> sender);
     void shutdown();
