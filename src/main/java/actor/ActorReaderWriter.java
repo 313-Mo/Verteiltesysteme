@@ -3,8 +3,6 @@ import fpinjava.Result;
 import inout.InputOutput;
 import tuple.Tuple;
 
-import java.util.concurrent.ArrayBlockingQueue;
-
 class ActorReaderWriter extends AbstractActor<String> implements InputOutput {
 
     private final ActorReader reader;
@@ -50,7 +48,7 @@ class ActorReaderWriter extends AbstractActor<String> implements InputOutput {
     public void shutdownOutput(){
         shutdownOutput();
     }
-
+     // print bracuht man niicht, da man es schon beim output hat und muss halt benutzen
 
 
 }

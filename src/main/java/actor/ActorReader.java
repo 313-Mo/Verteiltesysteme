@@ -19,6 +19,11 @@ class ActorReader extends AbstractActor<String> implements Input {
         super(id, Type.SERIAL);
         this.zeit = zeit;
         this.queue = new ArrayBlockingQueue<>(size);
+        // wenn wir absichern können wie viele elemente wir benötigen
+        // Kapazität ist wichtig, da es bestimmt wird wie viele elemente wir speichern können ( Laufzeit)
+        // LinkedBlockingDeque, hier kann man es auch verwenden.
+        // Die beide eignen sich beseer für unseren Fall
+
     }
      //Fabrikmethode aus der Aufgabenstellung
      public static  ActorReader actorReader(String id, long zeit) {

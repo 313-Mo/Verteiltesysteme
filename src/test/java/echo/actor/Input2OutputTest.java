@@ -1,6 +1,10 @@
 package echo.actor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import actor.Writer;
+import inout.ScriptReader;
+import inout.ScriptWriter;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -10,7 +14,13 @@ public  class Input2OutputTest {
 	@CsvSource({"'Hallo'",
 							"'HalloHallo'"})
 	public void test(String s) throws InterruptedException {
-    assertEquals("vor der Wahl","nach der Wahl");
+        ScriptReader input = new ScriptReader(s);
+        ScriptWriter output = new ScriptWriter();
+        Writer writer = new Writer("test", input, output);
+        writer.start();
+        Thread.sleep(1000);
+
+    assertEquals(s, output.toString());
 
   }
 }
