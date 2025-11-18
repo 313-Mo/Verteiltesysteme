@@ -5,20 +5,23 @@ import inout.Input;
 
 public class Reader extends AbstractActor<String> {
 
-    private  final String ende = "";
+    private  final String ende = "\u0004";
     private final Input input;
+    private final Result<Actor<String>> producer ;
 
-    public Reader(String id, Input input) {
+    public Reader(String id, Input input, Result<Actor<String>> producer) {
         super(id, Type.SERIAL);
         this.input = input;
+        this.producer = producer;
     }
 
 
     @Override
     public void onReceive(String message, Result<Actor<String>> sender){
-        sender.forEach(absender -> {
-            input.readLines().forEach(line -> absender.tell(line, self()));
-            absender.tell(ende, self());
+        sender.forEach(a -> {
+            Result<Actor<String>> absender = producer.isEmpty() ? self() : producer;
+            input.readLines().forEach(line -> a.tell(line, absender));
+            a.tell(ende, absender);
             input.shutdownInput();
         });
     }
