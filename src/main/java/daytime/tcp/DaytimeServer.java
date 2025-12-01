@@ -14,8 +14,9 @@ public class DaytimeServer {
         } else {
             port = 5013;
         }
-        System.out.println("Server läuft auf Port " + port + "...");
 
+        ServerSocket server = new ServerSocket(port);
+        System.out.println("Server läuft auf Port " + port + "...");
         while (true) {
             Socket client = server.accept();
             System.out.println("Client verbunden: " + client.getInetAddress());
