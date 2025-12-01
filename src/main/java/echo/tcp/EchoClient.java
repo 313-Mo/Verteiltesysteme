@@ -1,9 +1,9 @@
 package echo.tcp;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.Socket;
+import fpinjava.Result;
+import inout.InputOutput;
+import inout.TCPReaderWriter;
+import tuple.Tuple;
 
 public class EchoClient {
 
@@ -26,13 +26,16 @@ public class EchoClient {
         } else {
             message = "Hello Echo!";
         }
-        Socket socket = new Socket(host, port);
-        PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        InputOutput out = TCPReaderWriter.connectTo(host, port).call();
+
+
         System.out.println("Sende: " + message);
-        out.println(message);
-        String echo = in.readLine();
-        System.out.println("Echo empfangen: " + echo);
-        socket.close();
+        out.printline(message);
+        Result<Tuple<String, inout.Input>> result = out.readLine();
+        if(result.isSuccess()) {
+            System.out.println("Echo empfangen: " + result.successValue().fst);
+        }
+        out.shutdownOutput();
+        out.shutdownInput();
     }
 }

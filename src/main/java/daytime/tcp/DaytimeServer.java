@@ -1,8 +1,6 @@
 package daytime.tcp;
-
-import java.io.PrintWriter;
-import java.net.ServerSocket;
-import java.net.Socket;
+import inout.Output;
+import inout.TCPWriter;
 import java.time.LocalDateTime;
 
 public class DaytimeServer {
@@ -14,15 +12,12 @@ public class DaytimeServer {
         } else {
             port = 5013;
         }
-
-        ServerSocket server = new ServerSocket(port);
         System.out.println("Server läuft auf Port " + port + "...");
         while (true) {
-            Socket client = server.accept();
-            System.out.println("Client verbunden: " + client.getInetAddress());
-            PrintWriter out = new PrintWriter(client.getOutputStream(), true);
-            out.println(LocalDateTime.now());
-            client.close();
+        Output output = TCPWriter.accept(port).call();
+            System.out.println("Client verbunden: ");
+            output.printline(LocalDateTime.now().toString());
+            output.shutdownOutput();
             System.out.println("Verbindung geschlossen\n");
         }
     }

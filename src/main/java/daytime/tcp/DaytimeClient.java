@@ -1,8 +1,10 @@
 package daytime.tcp;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.Socket;
+import fpinjava.Result;
+import inout.Input;
+import inout.TCPReader;
+import tuple.Tuple;
+
 
 
 public class DaytimeClient {
@@ -20,10 +22,12 @@ public class DaytimeClient {
         } else {
             port = 5013;
         }
-        Socket socket = new Socket(host, port);
-        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        System.out.println("Zeit vom Server: " + in.readLine());
-        socket.close();
+        Input input = TCPReader.connectTo(host, port).call();
+        Result<Tuple<String, Input>> result = input.readLine();
+        if(result.isSuccess()) {
+            System.out.println("Zeit von dem Server is : " + result.successValue().fst);
+        }
+        input.shutdownInput();
     }
 }
 

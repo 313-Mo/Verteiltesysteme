@@ -1,10 +1,10 @@
 package echo.tcp;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.ServerSocket;
-import java.net.Socket;
+import fpinjava.Result;
+import inout.Input;
+import inout.InputOutput;
+import inout.TCPReaderWriter;
+import tuple.Tuple;
 
 public class EchoServer {
 
@@ -15,19 +15,23 @@ public class EchoServer {
         } else {
             port = 5014;
         }
-        ServerSocket server = new ServerSocket(port);
         System.out.println("EchoServer läuft auf Port " + port + "...\n");
 
         while (true) {
-            Socket client = server.accept();
-            System.out.println("Client verbunden: " + client.getInetAddress());
-            BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
-            PrintWriter out = new PrintWriter(client.getOutputStream(), true);
-            String message = in.readLine();
-            System.out.println("Empfangen: " + message);
-            out.println(message);
-            System.out.println("Echo gesendet: " + message + "\n");
-            client.close();
+        InputOutput in = TCPReaderWriter.accept(port).call();
+            System.out.println("Client verbunden: ");
+            Result<Tuple<String, Input>> result = in.readLine();
+            if(result.isSuccess()) {
+                String message = result.successValue().fst;
+                System.out.println("Empfangen: " + message);
+                in.printline(message);
+                System.out.println("Echo gesendet: " + message + "\n");
+
+
+            }
+            in.shutdownOutput();
+            in.shutdownInput();
+
         }
     }
 }
