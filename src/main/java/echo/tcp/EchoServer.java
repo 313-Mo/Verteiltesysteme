@@ -13,7 +13,7 @@ public class EchoServer {
         if (args.length > 0) {
             port = Integer.parseInt(args[0]);
         } else {
-            port = 5014;
+            port = 8888;
         }
         System.out.println("EchoServer läuft auf Port " + port + "...\n");
 

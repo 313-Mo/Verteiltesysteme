@@ -10,7 +10,7 @@ public class DaytimeServer {
         if (args.length > 0) {
             port = Integer.parseInt(args[0]);
         } else {
-            port = 5013;
+            port = 9999;
         }
         System.out.println("Server läuft auf Port " + port + "...");
         while (true) {

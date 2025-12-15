@@ -14,13 +14,13 @@ public class DaytimeClient {
         if (args.length > 0) {
             host = args[0];
         } else {
-            host = "localhost";
+            host = "10.0.1.2";
         }
         int port;
         if (args.length > 1) {
             port = Integer.parseInt(args[1]);
         } else {
-            port = 5013;
+            port = 9999;
         }
         Input input = TCPReader.connectTo(host, port).call();
         Result<Tuple<String, Input>> result = input.readLine();

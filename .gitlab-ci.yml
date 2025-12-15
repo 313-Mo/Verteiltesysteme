@@ -43,6 +43,10 @@ ChatRoom:
   stage: test
   script:
     - mvn -Dtest=chat.actor.ChatRoomTest test
+Nestcat:
+        stage: test
+        script:
+          - mvn -Dtest=netcat.uni.NetcatTest test
 
 
 deploy-prod:
