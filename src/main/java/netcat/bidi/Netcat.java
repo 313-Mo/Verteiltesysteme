@@ -2,6 +2,7 @@ package netcat.bidi;
 
 
 import actor.Writer;
+
 import inout.*;
 
 public class Netcat {
@@ -34,8 +35,8 @@ public class Netcat {
             };
             Writer socketWriter = new Writer("server-sock-w", tcpIO, consoleOutput);
             Writer consoleWriterActor = new Writer("server-cons-w", consoleInput, tcpIO);
-            socketWriter.start(consoleWriterActor.self());
-            consoleWriterActor.start(socketWriter.self());
+            socketWriter.start();
+            consoleWriterActor.start();
 
         } else {
             String remoteHost = args[0];
@@ -59,10 +60,12 @@ public class Netcat {
             };
             Writer socketWriter = new Writer("client-sock-w", tcpIO, consoleOutput);
             Writer consoleWriterActor = new Writer("client-cons-w", consoleInput, tcpIO);
-            socketWriter.start(consoleWriterActor.self());
-            consoleWriterActor.start(socketWriter.self());
+            socketWriter.start();
+            consoleWriterActor.start();
         }
 
         Thread.sleep(Long.MAX_VALUE);
     }
+
+    // debugggen und man muss die  Nachrichten schicken
 }

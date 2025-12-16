@@ -22,7 +22,7 @@ public class Writer extends AbstractActor<String>{
                     if(msg.equals(end)){
                         output.shutdownOutput(); // EOT zeichen
                     } else {
-                        output.print(msg);
+                        output.printline(msg);
                     }
         });
     }
