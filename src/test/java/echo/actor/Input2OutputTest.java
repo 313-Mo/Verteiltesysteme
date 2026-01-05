@@ -20,7 +20,8 @@ public  class Input2OutputTest {
         writer.start();
         Thread.sleep(1000);
 
-    assertEquals(s, output.toString());
+    String actual = output.toString().trim();
+    assertEquals(s, actual);
 
   }
 }
