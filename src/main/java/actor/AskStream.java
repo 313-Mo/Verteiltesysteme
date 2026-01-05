@@ -13,4 +13,17 @@ public class AskStream {
    } // INput interface angucken da hat man es schon implementiert und man soll es nur am besten verwenden
     // übersehen ==> guck nach
 
+public static Stream<String> ask(Writer transceiver, String message, long timeout){
+       ActorReaderWriter actorrw= ActorReaderWriter.actorReaderWriter("AskStream", transceiver, timeout);
+       transceiver.start(actorrw.self());
+       transceiver.tell(message, actorrw.self());
+       return Stream.unfold(actorrw.readLine(),
+               r -> r.map ( t ->
+                       new Tuple<>(t.fst, ((ActorReaderWriter) t.snd).readLine())));
+}
+
+
+
+
+
 }

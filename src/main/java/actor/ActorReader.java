@@ -25,13 +25,13 @@ class ActorReader extends AbstractActor<String> implements Input {
         // Die beide eignen sich beseer für unseren Fall
 
     }
-     //Fabrikmethode aus der Aufgabenstellung
-     public static  ActorReader actorReader(String id, long zeit) {
+    //Fabrikmethode aus der Aufgabenstellung
+    public static  ActorReader actorReader(String id, long zeit) {
         return new ActorReader(id, zeit, 20);
-     }
-     @Override
+    }
+    @Override
     public void onReceive(String message, Result<Actor<String>> sender){
-       boolean result = aktiv && queue.offer(message);
+        boolean result = aktiv && queue.offer(message);
     }
     @Override
     public Result<Tuple<String, Input>> readLine(){

@@ -12,7 +12,7 @@ public class Writer extends AbstractActor<String>{
     public Writer(String id, Input input,  Output output) {
         super(id, Type.SERIAL);
         this.output = output;
-        this.reader = new Reader(id + "leser", input, Result.empty());
+        this.reader = new Reader(id + "leser", input, self());
     }
 
     @Override
@@ -22,7 +22,7 @@ public class Writer extends AbstractActor<String>{
                     if(msg.equals(end)){
                         output.shutdownOutput(); // EOT zeichen
                     } else {
-                        output.print(msg);
+                        output.printline(msg);
                     }
         });
     }

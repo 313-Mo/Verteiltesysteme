@@ -47,7 +47,10 @@ Nestcat:
         stage: test
         script:
           - mvn -Dtest=netcat.uni.NetcatTest test
-
+DistEchoActorTest:
+  stage: test
+  script:
+    - mvn -Dtest=echo.actor.DistEchoActorTest test
 
 deploy-prod:
   stage: deploy

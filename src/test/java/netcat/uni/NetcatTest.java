@@ -13,13 +13,13 @@ public class NetcatTest {
     void testNetcat(String input) throws Exception {
         Process server = new ProcessBuilder(
                 "java", "-cp", System.getProperty("java.class.path"),
-                "netcat.uni.Netcat", "-l", "5555"
+                "netcat.uni.tcp.Netcat", "-l", "5555"
         ).start();
         Thread.sleep(1000);
 
         Process client = new ProcessBuilder(
                 "java", "-cp", System.getProperty("java.class.path"),
-                "netcat.uni.Netcat", "localhost", "5555"
+                "netcat.uni.tcp.Netcat", "localhost", "5555"
         ).start();
         Thread.sleep(500);
 

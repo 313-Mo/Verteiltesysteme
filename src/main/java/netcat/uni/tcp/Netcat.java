@@ -1,4 +1,4 @@
-package netcat.uni;
+package netcat.uni.tcp;
 
 import actor.Writer;
 import inout.*;

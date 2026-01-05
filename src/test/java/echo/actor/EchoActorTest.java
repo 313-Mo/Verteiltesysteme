@@ -21,5 +21,5 @@ public  class EchoActorTest {
             assertEquals("", "");
         }
         echoActor.shutdown();
-	} // was ist wenn der Actor nicht antwortet ==> Fail (Result.fail)
+	}
 }
