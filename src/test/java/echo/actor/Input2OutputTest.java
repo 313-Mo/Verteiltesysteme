@@ -17,7 +17,7 @@ public  class Input2OutputTest {
         ScriptReader input = new ScriptReader(s);
         ScriptWriter output = new ScriptWriter();
         Writer writer = new Writer("test", input, output);
-        writer.start();
+        writer.start(writer.self());
         Thread.sleep(1000);
 
     String actual = output.toString().trim();

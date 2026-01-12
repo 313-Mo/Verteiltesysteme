@@ -14,6 +14,7 @@ public class DaytimeActor extends AbstractActor<String> {
     public void onReceive(String message, Result<Actor<String>> sender){
         sender.forEach(s -> {
             s.tell(LocalTime.now().toString(), self());
+            s.tell("\u0004", self());
         });
 
     }

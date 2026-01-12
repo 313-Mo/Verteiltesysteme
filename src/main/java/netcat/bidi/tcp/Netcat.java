@@ -30,8 +30,8 @@ public class Netcat {
         Writer consoleWriter = new Writer("console-writer", consoleInput, tcpIO);
 
 
-        socketWriter.start(Result.of(consoleWriter));
-        consoleWriter.start(Result.of(socketWriter));
+        socketWriter.start(consoleWriter.self());
+        consoleWriter.start(socketWriter.self());
 
         Thread.currentThread().join();
     }

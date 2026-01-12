@@ -33,7 +33,7 @@ public class Netcat {
             };
 
             Writer serverWriter = new Writer("server-writer", tcpInput, consoleOutput);
-            serverWriter.start();
+            serverWriter.start(serverWriter.self());
 
         } else {
             String remoteHost = args[0];
@@ -42,7 +42,7 @@ public class Netcat {
             Output tcpOutput = TCPWriter.connectTo(remoteHost, remotePort).call();
 
             Writer clientWriter = new Writer("client-writer", consoleInput, tcpOutput);
-            clientWriter.start();
+            clientWriter.start(clientWriter.self());
         }
         Thread.sleep(Long.MAX_VALUE);
     }

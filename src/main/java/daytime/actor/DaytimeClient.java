@@ -11,7 +11,7 @@ public class DaytimeClient {
     public static void main(String[] args) {
         String host = "localhost";
         int port = 5000;
-        long timeout = 5000;
+        long timeout = 10000;
 
         if (args.length > 0) {
             host = args[0];
@@ -33,12 +33,17 @@ public class DaytimeClient {
             }
         }
         try {
+            System.out.println("verbindung  " + host + ":" + port);
             Callable<Writer> transceiverCallable = ActorSystem.actorSelection(host, port);
             Writer transceiver = transceiverCallable.call();
-            Stream<String> responses = AskStream.ask(transceiver, "", timeout);
+            System.out.println("Anfrage wird gesendet ");
+            Stream<String> responses = AskStream.ask(transceiver, "time", timeout);
+            System.out.println("auf antwort warten...");
             responses.forEach(response -> {
-                System.out.println(response);
-            });
+                    System.out.println("Zeit: " + response);
+                });
+
+            System.out.println("Fertig");
         } catch (Exception ex) {
             System.err.println("Fehler beim Lesen der Server: " + ex.getMessage());
             ex.printStackTrace();

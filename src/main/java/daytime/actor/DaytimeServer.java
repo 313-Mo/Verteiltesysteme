@@ -15,7 +15,7 @@ public class DaytimeServer {
         }
         DaytimeActor day = new DaytimeActor("daytime");
         System.out.println("Startet Echo server on port " + port + "...");
-        Runnable server = ActorSystem.publish2one(day, port);
+        Runnable server = ActorSystem.publish2multiple(day, port);
         server.run();
         System.out.println("Server läuft auf den Port" + port);
     }

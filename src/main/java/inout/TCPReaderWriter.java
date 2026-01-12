@@ -33,6 +33,16 @@ public class TCPReaderWriter implements InputOutput {
             return new TCPReaderWriter(clientSocket);
         };
     }
+    public static Callable<InputOutput> acceptWC(ServerSocket serverSocket) {
+        return () -> {
+            Socket clientSocket = serverSocket.accept();
+            return new TCPReaderWriter(clientSocket);
+        };
+    }
+
+
+
+
     public static Callable<InputOutput> connectTo(String remoteHost, int remotePort) {
         return () -> {
             Socket socket = new Socket(remoteHost, remotePort);

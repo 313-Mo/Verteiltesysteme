@@ -16,7 +16,7 @@ public class EchoServer {
             }
             EchoActor echo = new EchoActor("echo", Actor.Type.SERIAL);
             System.out.println("Startet Echo server on port " + port + "...");
-            Runnable server = ActorSystem.publish2one(echo, port);
+            Runnable server = ActorSystem.publish2multiple(echo, port);
             server.run();
             System.out.println("Server läuft auf den Port" + port);
     }

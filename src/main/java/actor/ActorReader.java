@@ -35,7 +35,7 @@ class ActorReader extends AbstractActor<String> implements Input {
     }
     @Override
     public Result<Tuple<String, Input>> readLine(){
-        return Result.of(() -> queue.poll(zeit, TimeUnit.MICROSECONDS))
+        return Result.of(() -> queue.poll(zeit, TimeUnit.MILLISECONDS))
                 .flatMap(massage -> Result.of(()-> massage))
                 .filter(massage -> massage != null, "Keine NAchrichten vorhanden")
                 .map(massage -> new Tuple<>(massage, this));
