@@ -14,24 +14,30 @@ public class Netcat {
             System.exit(1);
         }
 
-        InputOutput tcpIO;
+        Input tcpInput;
+        Output tcpOutput;
+
         if ("-l".equals(args[0])) {
             int localPort = Integer.parseInt(args[1]);
-            tcpIO = TCPReaderWriter.accept(localPort).call();
+            InputOutput  tcpIO = TCPReaderWriter.accept(localPort).call();
+            tcpInput = tcpIO;
+            tcpOutput = tcpIO;
         } else {
             String remoteHost = args[0];
             int remotePort = Integer.parseInt(args[1]);
-            tcpIO = TCPReaderWriter.connectTo(remoteHost, remotePort).call();
+           InputOutput tcpIO = TCPReaderWriter.connectTo(remoteHost, remotePort).call();
+            tcpInput = tcpIO;
+            tcpOutput = tcpIO;
         }
 
         Input consoleInput = ConsoleReader.stdin();
         Output consoleOutput = createConsoleOutput();
-        Writer socketWriter = new Writer("socket-writer", tcpIO, consoleOutput);
-        Writer consoleWriter = new Writer("console-writer", consoleInput, tcpIO);
+        Writer socketWriter = new Writer("socket-writer", tcpInput, consoleOutput);
+        Writer consoleWriter = new Writer("console-writer", consoleInput, tcpOutput);
 
 
-        socketWriter.start(consoleWriter.self());
-        consoleWriter.start(socketWriter.self());
+        socketWriter.start(Result.of(socketWriter));
+        consoleWriter.start(Result.of(consoleWriter));
 
         Thread.currentThread().join();
     }
